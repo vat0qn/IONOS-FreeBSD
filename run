@@ -1,0 +1,9 @@
+#mount Gparted latest_iso DVD
+#open terminal
+wget https://mfsbsd.vx.sk/files/images/14/amd64/mfsbsd-14.2-RELEASE-amd64.img
+dd if=mfsbsd-14.2-RELEASE-amd64.img of=/dev/vda
+reboot
+#umount Gparted latest_iso DVD
+bsdinstall
+reboot
+echo "hint.vmbus.0.disabled=1" >> /boot/loader.conf
